@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sunrise Inn | Simple Hotel Booking</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefcf5;
+      color: #2e241f;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header & nav */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      gap: 20px;
+      border-bottom: 2px solid #f0e3d0;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #c47d4e, #a5582c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.8rem;
+      color: #7f5e48;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #4a3729;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #c96f3e;
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(120deg, #fff6ea, #fee9d4);
+      border-radius: 2rem;
+      margin: 32px 0 40px 0;
+      padding: 50px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .hero-text h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #3f2a1c;
+    }
+    .hero-text p {
+      margin: 20px 0;
+      font-size: 1.1rem;
+      color: #5a4130;
+      max-width: 500px;
+    }
+    .hero-badge {
+      background: #e7d9ce;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      color: #a7582e;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .hero-stats span {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #c96f3e;
+    }
+    .hero-img {
+      flex: 0.8;
+      background: #e9dccc;
+      border-radius: 28px;
+      padding: 12px;
+      text-align: center;
+    }
+    .hero-img svg {
+      max-width: 100%;
+      height: auto;
+      border-radius: 20px;
+    }
+
+    /* booking card */
+    .booking-card {
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      padding: 32px 28px;
+      margin: 20px 0 56px 0;
+      border: 1px solid #f0e2d4;
+    }
+    .booking-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .booking-sub {
+      color: #886b54;
+      margin-bottom: 32px;
+      border-left: 4px solid #e2b38b;
+      padding-left: 16px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .form-group {
+      flex: 1;
+      min-width: 170px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #af8565;
+      display: block;
+      margin-bottom: 8px;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #eedfcf;
+      border-radius: 24px;
+      font-size: 1rem;
+      background: #fefaf5;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #c98a5a;
+      box-shadow: 0 0 0 3px rgba(201, 111, 62, 0.1);
+    }
+    .book-btn {
+      background: #c45d2c;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      margin-top: 18px;
+      box-shadow: 0 4px 10px rgba(196, 93, 44, 0.2);
+    }
+    .book-btn:hover {
+      background: #a6481d;
+      transform: scale(0.98);
+    }
+
+    /* room grid */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 48px 0 24px 0;
+    }
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+    .room-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      transition: 0.25s ease;
+      border: 1px solid #f7eadc;
+    }
+    .room-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+    }
+    .room-img {
+      background: #e7d3c0;
+      padding: 28px 0;
+      text-align: center;
+    }
+    .room-info {
+      padding: 24px;
+    }
+    .room-info h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #c45d2c;
+      margin: 12px 0;
+    }
+    .price small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #8b6b53;
+    }
+    .amenities {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+      font-size: 0.8rem;
+      color: #7f5e45;
+    }
+    .room-btn {
+      background: none;
+      border: 1.5px solid #c98a5a;
+      padding: 10px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #c45d2c;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+    }
+    .room-btn:hover {
+      background: #c45d2c;
+      color: white;
+    }
+
+    /* confirmation modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: white;
+      max-width: 450px;
+      width: 90%;
+      padding: 32px;
+      border-radius: 36px;
+      text-align: center;
+      position: relative;
+    }
+    .modal-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    .modal-content p {
+      margin: 12px 0;
+      color: #4d3626;
+    }
+    .close-modal {
+      background: #c45d2c;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      color: white;
+      font-weight: 600;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0 30px;
+      border-top: 1px solid #efdfcf;
+      margin-top: 40px;
+      color: #7f624a;
+    }
+
+    @media (max-width: 760px) {
+      .hero-text h2 {
+        font-size: 2rem;
+      }
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .booking-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">
+        <h1>☀️ Sunrise Inn</h1>
+        <p>Small town · Big welcome</p>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#booking">Book now</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-text">
+        <div class="hero-badge">✨ Locally loved · family run</div>
+        <h2>Your cozy getaway <br> in the heart of the valley</h2>
+        <p>Simple booking, honest prices, and personal touch. Perfect for small business travelers & peaceful weekends.</p>
+        <div class="hero-stats">
+          <div>⭐ 4.9 <span>(189 reviews)</span></div>
+          <div>🏆 Best value 2025</div>
+        </div>
+      </div>
+      <div class="hero-img">
+        <svg viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="40" width="240" height="120" rx="20" fill="#D9C2A7" />
+          <rect x="40" y="70" width="70" height="50" rx="12" fill="#F7E5D3" />
+          <rect x="130" y="70" width="70" height="50" rx="12" fill="#F7E5D3" />
+          <circle cx="80" cy="95" r="10" fill="#C45D2C" />
+          <circle cx="170" cy="95" r="10" fill="#C45D2C" />
+          <rect x="35" y="25" width="40" height="18" rx="8" fill="#A8582C" />
+          <path d="M100 170 L140 140 L180 170" stroke="#B57A48" stroke-width="3" fill="#F3E1CE" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- BOOKING FORM SECTION (main booking engine) -->
+    <div id="booking" class="booking-card">
+      <h2 class="booking-title">📅 Reserve your stay</h2>
+      <div class="booking-sub">No deposit • instant confirmation • free wifi included</div>
+      <form id="hotelBookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>📆 Check-in</label>
+            <input type="date" id="checkin" required>
+          </div>
+          <div class="form-group">
+            <label>📅 Check-out</label>
+            <input type="date" id="checkout" required>
+          </div>
+          <div class="form-group">
+            <label>👥 Guests</label>
+            <select id="guests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>🏨 Room type</label>
+            <select id="roomSelect">
+              <option value="Standard Queen">Standard Queen</option>
+              <option value="Deluxe Twin">Deluxe Twin</option>
+              <option value="Family Suite">Family Suite</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>📞 Your name</label>
+            <input type="text" id="guestName" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <label>✉️ Email</label>
+            <input type="email" id="guestEmail" placeholder="hello@example.com" required>
+          </div>
+        </div>
+        <button type="submit" class="book-btn">✔️ Confirm booking — free cancellation</button>
+      </form>
+      <p style="font-size: 0.75rem; margin-top: 20px; text-align: center; color:#a77c5d;">✨ We’ll send a confirmation summary — pay at the property ✨</p>
+    </div>
+
+    <!-- Rooms preview -->
+    <div id="rooms">
+      <h2 class="section-title">🛏️ Our cozy rooms</h2>
+      <div class="rooms-grid">
+        <div class="room-card">
+          <div class="room-img">🛌✨</div>
+          <div class="room-info">
+            <h3>Standard Queen</h3>
+            <div class="price">$89 <small>/ night</small></div>
+            <div class="amenities">🍳 Breakfast included • 📺 Smart TV • 🚿 Ensuite</div>
+            <button class="room-btn" data-room="Standard Queen">Book this room</button>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-img">🛏️🌿</div>
+          <div class="room-info">
+            <h3>Deluxe Twin</h3>
+            <div class="price">$119 <small>/ night</small></div>
+            <div class="amenities">☕ Coffee maker • 🧴 Premium toiletries • 🌳 Garden view</div>
+            <button class="room-btn" data-room="Deluxe Twin">Book this room</button>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-img">🏠👨‍👩‍👧</div>
+          <div class="room-info">
+            <h3>Family Suite</h3>
+            <div class="price">$159 <small>/ night</small></div>
+            <div class="amenities">🛋️ Separate living • 🧸 Extra beds • 🍽️ Kitchenette</div>
+            <button class="room-btn" data-room="Family Suite">Book this room</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <p>🏨 Sunrise Inn — 123 Hillcrest Ave, Serenity Valley | +1 (555) 223-7889 | hello@sunriseinn.com</p>
+      <p style="margin-top: 12px;">🌿 Small business, warm hospitality — book directly, no hidden fees</p>
+    </footer>
+  </div>
+
+  <!-- confirmation modal for booking -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <h3>✅ Booking request sent!</h3>
+      <p id="modalMessage">Your reservation is almost ready.</p>
+      <p style="font-size: 0.9rem;">We'll contact you within 2 hours to confirm. No prepayment needed.</p>
+      <button class="close-modal" id="closeModalBtn">Wonderful, thanks!</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // DOM elements
+      const form = document.getElementById('hotelBookingForm');
+      const checkinInput = document.getElementById('checkin');
+      const checkoutInput = document.getElementById('checkout');
+      const guestNameInput = document.getElementById('guestName');
+      const guestEmailInput = document.getElementById('guestEmail');
+      const guestsSelect = document.getElementById('guests');
+      const roomSelect = document.getElementById('roomSelect');
+      const modal = document.getElementById('confirmModal');
+      const modalMessage = document.getElementById('modalMessage');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      
+      // helper: set min date to today for check-in/out
+      const today = new Date().toISOString().split('T')[0];
+      checkinInput.setAttribute('min', today);
+      checkoutInput.setAttribute('min', today);
+      
+      // set default dates: tomorrow check-out one day after check-in default next day
+      const tomorrowDate = new Date();
+      tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+      const dayAfter = new Date();
+      dayAfter.setDate(dayAfter.getDate() + 2);
+      
+      if (!checkinInput.value) checkinInput.value = today;
+      if (!checkoutInput.value) checkoutInput.value = tomorrowDate.toISOString().split('T')[0];
+      
+      // validation: check-out must be after check-in
+      function validateDates(checkinVal, checkoutVal) {
+        if (!checkinVal || !checkoutVal) return false;
+        const checkinDate = new Date(checkinVal);
+        const checkoutDate = new Date(checkoutVal);
+        return checkoutDate > checkinDate;
+      }
+      
+      // update checkout min when checkin changes
+      checkinInput.addEventListener('change', function(e) {
+        const newCheckin = e.target.value;
+        if (newCheckin) {
+          const minCheckout = new Date(newCheckin);
+          minCheckout.setDate(minCheckout.getDate() + 1);
+          const minCheckoutStr = minCheckout.toISOString().split('T')[0];
+          checkoutInput.setAttribute('min', minCheckoutStr);
+          if (checkoutInput.value && new Date(checkoutInput.value) <= new Date(newCheckin)) {
+            checkoutInput.value = minCheckoutStr;
+          }
+        }
+      });
+      
+      // Summary and modal trigger
+      function displayBookingSummary(data) {
+        modalMessage.innerHTML = `✨ <strong>${data.guestName}</strong>, your ${data.room} for ${data.guests} guest(s) from <strong>${data.checkin}</strong> to <strong>${data.checkout}</strong> is noted.<br> 📧 Confirmation sent to ${data.email} (demo mode). We'll reply within hours.`;
+      }
+      
+      // main booking handler
+      function handleBookingSubmit(event) {
+        event.preventDefault();
+        
+        let checkin = checkinInput.value.trim();
+        let checkout = checkoutInput.value.trim();
+        const guestName = guestNameInput.value.trim();
+        const guestEmail = guestEmailInput.value.trim();
+        const guests = guestsSelect.value;
+        const room = roomSelect.value;
+        
+        // basic fields presence
+        if (!checkin || !checkout) {
+          alert("Please select check-in and check-out dates.");
+          return;
+        }
+        if (!guestName) {
+          alert("Please enter your full name.");
+          guestNameInput.focus();
+          return;
+        }
+        if (!guestEmail || !guestEmail.includes('@')) {
+          alert("Please provide a valid email address.");
+          guestEmailInput.focus();
+          return;
+        }
+        if (!validateDates(checkin, checkout)) {
+          alert("Check-out date must be after check-in date. Please adjust.");
+          return;
+        }
+        
+        // get nights for nice info (simple)
+        const checkinDate = new Date(checkin);
+        const checkoutDate = new Date(checkout);
+        const nights = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
+        
+        // price mock-up based on room and nights (just for clarity)
+        let pricePerNight = 0;
+        if (room === "Standard Queen") pricePerNight = 89;
+        else if (room === "Deluxe Twin") pricePerNight = 119;
+        else if (room === "Family Suite") pricePerNight = 159;
+        const total = pricePerNight * nights;
+        
+        const bookingData = {
+          guestName: guestName,
+          email: guestEmail,
+          room: room,
+          guests: guests,
+          checkin: checkin,
+          checkout: checkout,
+          nights: nights,
+          total: total
+        };
+        
+        // store in localStorage for demo (just for showing small business record)
+        let bookings = localStorage.getItem("sunrise_demo_bookings");
+        if (bookings) {
+          bookings = JSON.parse(bookings);
+        } else {
+          bookings = [];
+        }
+        bookings.push({...bookingData, timestamp: new Date().toISOString()});
+        localStorage.setItem("sunrise_demo_bookings", JSON.stringify(bookings));
+        
+        // build friendly message
+        let priceMsg = `💰 Estimated total: $${total} ($${pricePerNight}/night × ${nights} night${nights !== 1 ? 's' : ''}). Pay at property.`;
+        displayBookingSummary({
+          guestName: guestName,
+          room: room,
+          guests: guests,
+          checkin: checkin,
+          checkout: checkout,
+          email: guestEmail,
+        });
+        modalMessage.innerHTML = `✅ ${guestName}, your ${room} booking for ${nights} night(s) is pending. <br> ${priceMsg} <br> We'll email ${guestEmail} shortly and confirm your stay.`;
+        
+        // show modal
+        modal.style.display = 'flex';
+        
+        // optional reset? but better keep fields for reference
+        // do not reset all fields for convenience, but we clear only if user wants? wait — we keep data for maybe more bookings. 
+        // but for better UX we clear name/email but leave dates? it's small biz friendly -> clear name/email
+        // but we can just not clear, but modal asks and then we can let them book again. 
+        // For friendliness we do NOT auto clear, but user can modify.
+        // also optionally scroll into view
+      }
+      
+      form.addEventListener('submit', handleBookingSubmit);
+      
+      // room cards booking: pre-fill room in dropdown and scroll to booking form
+      const roomBtns = document.querySelectorAll('.room-btn');
+      roomBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const roomType = this.getAttribute('data-room');
+          if (roomType) {
+            const roomDropdown = document.getElementById('roomSelect');
+            if (roomDropdown) {
+              for (let i = 0; i < roomDropdown.options.length; i++) {
+                if (roomDropdown.options[i].value === roomType) {
+                  roomDropdown.selectedIndex = i;
+                  break;
+                }
+              }
+            }
+            // scroll to booking card
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // optional highlight
+            const bookingCard = document.querySelector('.booking-card');
+            bookingCard.style.transition = '0.2s';
+            bookingCard.style.boxShadow = '0 0 0 3px #c98a5a';
+            setTimeout(() => { bookingCard.style.boxShadow = ''; }, 800);
+          }
+        });
+      });
+      
+      // close modal event
+      function closeModal() {
+        modal.style.display = 'none';
+      }
+      closeModalBtn.addEventListener('click', closeModal);
+      window.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      
+      // helper set booking form default to today+1 night maybe? ensure dates consistent for first load
+      function initDates() {
+        if (!checkinInput.value) checkinInput.value = today;
+        const defaultCheckout = new Date();
+        defaultCheckout.setDate(defaultCheckout.getDate() + 1);
+        if (!checkoutInput.value || new Date(checkoutInput.value) <= new Date(checkinInput.value)) {
+          checkoutInput.value = defaultCheckout.toISOString().split('T')[0];
+        }
+        const minCheckoutDate = new Date(checkinInput.value);
+        minCheckoutDate.setDate(minCheckoutDate.getDate() + 1);
+        checkoutInput.setAttribute('min', minCheckoutDate.toISOString().split('T')[0]);
+      }
+      initDates();
+    })();
+  </script>
+</body>
+</html>
